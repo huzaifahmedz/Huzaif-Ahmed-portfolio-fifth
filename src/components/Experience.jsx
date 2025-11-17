@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { HiBriefcase, HiCalendar, HiLocationMarker } from 'react-icons/hi';
 import { config } from '../config.jsx';
 
@@ -30,6 +30,7 @@ const itemAnimation = {
 
 const Experience = () => {
     const experiences = config.experiences || [];
+    const shouldReduceMotion = useReducedMotion();
 
     if (!experiences || experiences.length === 0) {
         return null;
@@ -50,7 +51,7 @@ const Experience = () => {
     };
 
     return (
-        <section id="experience" className="py-16 md:py-24 relative overflow-hidden">
+        <section id="experience" className="py-16 md:py-24 relative overflow-hidden" style={{ transform: 'translateZ(0)', willChange: 'scroll-position' }}>
             {/* Cinematic background effects */}
             <div className="absolute inset-0 -z-10">
                 <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-transparent via-black/20 to-transparent" />
@@ -70,7 +71,7 @@ const Experience = () => {
                     variants={containerAnimation}
                     initial="hidden"
                     whileInView="show"
-                    viewport={{ once: true, margin: "-100px" }}
+                    viewport={{ once: true, margin: "0px" }}
                     className="w-full"
                 >
                     <motion.div 
@@ -124,9 +125,12 @@ const Experience = () => {
                                         style={{
                                             transformStyle: 'preserve-3d',
                                             gridColumn: isCenter ? '1 / -1' : 'auto',
-                                            gridRow: isTop ? '1' : isBottom ? '3' : '2'
+                                            gridRow: isTop ? '1' : isBottom ? '3' : '2',
+                                            willChange: 'transform',
+                                            backfaceVisibility: 'hidden',
+                                            WebkitBackfaceVisibility: 'hidden'
                                         }}
-                                        whileHover={{
+                                        whileHover={shouldReduceMotion ? {} : {
                                             rotateY: transform.rotateY * 1.2,
                                             rotateX: transform.rotateX * 1.2,
                                             translateZ: 40,
@@ -138,8 +142,13 @@ const Experience = () => {
                                         <div
                                             className="relative w-full"
                                             style={{
-                                                transform: `translateZ(${transform.translateZ}px) rotateY(${transform.rotateY}deg) rotateX(${transform.rotateX}deg)`,
-                                                transformStyle: 'preserve-3d'
+                                                transform: shouldReduceMotion 
+                                                    ? 'none' 
+                                                    : `translate3d(0, 0, ${transform.translateZ}px) rotateY(${transform.rotateY}deg) rotateX(${transform.rotateX}deg)`,
+                                                transformStyle: 'preserve-3d',
+                                                willChange: 'transform',
+                                                backfaceVisibility: 'hidden',
+                                                WebkitBackfaceVisibility: 'hidden'
                                             }}
                                         >
                                             {/* Main Cinematic Frame */}
@@ -162,8 +171,11 @@ const Experience = () => {
                                                     group-hover:shadow-[0_30px_80px_rgba(0,0,0,0.6),0_0_0_1px_rgba(255,255,255,0.2),inset_0_0_100px_rgba(255,255,255,0.05)]
                                                 `}
                                                 style={{
-                                                    transform: 'translateZ(20px)',
-                                                    minHeight: isCenter ? '300px' : '250px'
+                                                    transform: shouldReduceMotion ? 'none' : 'translate3d(0, 0, 20px)',
+                                                    minHeight: isCenter ? '300px' : '250px',
+                                                    willChange: 'transform',
+                                                    backfaceVisibility: 'hidden',
+                                                    WebkitBackfaceVisibility: 'hidden'
                                                 }}
                                             >
                                                 {/* Cinematic letterbox bars (top and bottom) */}

@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { HiCode } from 'react-icons/hi';
 import { FaReact, FaNodeJs, FaGithub, FaAws } from 'react-icons/fa';
 import { SiExpress, SiMongodb, SiTailwindcss, SiFigma, SiGreensock, SiThreedotjs, SiJavascript, SiMaterialdesign } from 'react-icons/si';
@@ -48,13 +48,16 @@ const itemAnimation = {
 };
 
 const SkillsShowcase = () => {
+    const shouldReduceMotion = useReducedMotion();
+    
     return (
         <motion.div
             variants={containerAnimation}
             initial="hidden"
             whileInView="show"
-            viewport={{ once: true, margin: "-100px" }}
+            viewport={{ once: true, margin: "0px" }}
             className="w-full mt-20"
+            style={{ transform: 'translateZ(0)', willChange: 'scroll-position' }}
         >
             <div className="container mx-auto px-4 sm:px-6 md:px-8">
                 <motion.div 
@@ -83,16 +86,22 @@ const SkillsShowcase = () => {
                         className={`relative group ${skill.size}`}
                         style={{ 
                             perspective: '1000px',
-                            transformStyle: 'preserve-3d'
+                            transformStyle: 'preserve-3d',
+                            willChange: 'transform',
+                            backfaceVisibility: 'hidden',
+                            WebkitBackfaceVisibility: 'hidden'
                         }}
                     >
                         <motion.div
                             className="relative w-full h-full"
                             style={{ 
                                 transformStyle: 'preserve-3d',
-                                height: '100%'
+                                height: '100%',
+                                willChange: 'transform',
+                                backfaceVisibility: 'hidden',
+                                WebkitBackfaceVisibility: 'hidden'
                             }}
-                            whileHover={{ 
+                            whileHover={shouldReduceMotion ? {} : { 
                                 rotateY: 8,
                                 rotateX: 8,
                                 scale: 1.03,
@@ -105,7 +114,10 @@ const SkillsShowcase = () => {
                                 style={{ 
                                     transformStyle: 'preserve-3d',
                                     height: '100%',
-                                    minHeight: '90px'
+                                    minHeight: '90px',
+                                    willChange: 'transform',
+                                    backfaceVisibility: 'hidden',
+                                    WebkitBackfaceVisibility: 'hidden'
                                 }}
                             >
                                 {/* Front Face */}
@@ -131,8 +143,11 @@ const SkillsShowcase = () => {
                                         group-hover:shadow-[0_12px_24px_rgba(0,0,0,0.4),0_0_0_1px_rgba(255,255,255,0.2)]
                                     "
                                     style={{ 
-                                        transform: 'translateZ(12px)',
-                                        height: '100%'
+                                        transform: shouldReduceMotion ? 'none' : 'translate3d(0, 0, 12px)',
+                                        height: '100%',
+                                        willChange: 'transform',
+                                        backfaceVisibility: 'hidden',
+                                        WebkitBackfaceVisibility: 'hidden'
                                     }}
                                 >
                                     {/* Shiny overlay effect */}
@@ -172,7 +187,7 @@ const SkillsShowcase = () => {
                                 <div
                                     className="absolute bg-gradient-to-b from-white/8 to-white/2 border-white/10 border-t rounded-t-lg sm:rounded-t-xl md:rounded-t-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
                                     style={{
-                                        transform: 'rotateX(-90deg) translateZ(12px)',
+                                        transform: shouldReduceMotion ? 'none' : 'rotateX(-90deg) translate3d(0, 0, 12px)',
                                         transformOrigin: 'top',
                                         height: '12px',
                                         top: 0,
@@ -180,7 +195,10 @@ const SkillsShowcase = () => {
                                         right: 0,
                                         borderLeft: 'none',
                                         borderRight: 'none',
-                                        borderBottom: 'none'
+                                        borderBottom: 'none',
+                                        willChange: 'transform',
+                                        backfaceVisibility: 'hidden',
+                                        WebkitBackfaceVisibility: 'hidden'
                                     }}
                                 />
 
@@ -188,7 +206,7 @@ const SkillsShowcase = () => {
                                 <div
                                     className="absolute bg-gradient-to-l from-white/8 to-white/2 border-white/10 border-r rounded-r-lg sm:rounded-r-xl md:rounded-r-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
                                     style={{
-                                        transform: 'rotateY(90deg) translateZ(12px)',
+                                        transform: shouldReduceMotion ? 'none' : 'rotateY(90deg) translate3d(0, 0, 12px)',
                                         transformOrigin: 'right',
                                         width: '12px',
                                         top: 0,
@@ -196,7 +214,10 @@ const SkillsShowcase = () => {
                                         right: 0,
                                         borderTop: 'none',
                                         borderBottom: 'none',
-                                        borderLeft: 'none'
+                                        borderLeft: 'none',
+                                        willChange: 'transform',
+                                        backfaceVisibility: 'hidden',
+                                        WebkitBackfaceVisibility: 'hidden'
                                     }}
                                 />
                             </div>
